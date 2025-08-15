@@ -1,0 +1,18 @@
+server:
+  port: 9999
+# 数据库配置
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: Jelly
+    password: 'zjl.yy04513'
+    url: jdbc:mysql://localhost:3306/lab3?useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&serverTimezone=GMT%2b8&allowPublicKeyRetrieval=true
+
+# mybatis 配置
+mybatis:
+  # 映射 xml
+  mapper-locations: classpath:mapper/*.xml # 在目录 resources 路径下创建 mapper 文件夹，映射该文件夹内的所有 xnl 文件
+  # 配置日志
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true # user_id --> userId

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.CourseMapper">
+
+    <insert id="insertTeacherCourse">
+        insert into `teachercourse` (teacherId, courseId, `year`, semester, `hour`)
+        values(#{teacherId}, #{courseDto.courseId}, #{courseDto.year}, #{courseDto.semester}, #{courseDto.hour})
+    </insert>
+
+    <update id="updateTeacherCourse">
+        update `teachercourse` set courseId = #{courseDto.courseId}, `year` = #{courseDto.year}, semester = #{courseDto.semester}, `hour` = #{courseDto.hour}
+        where courseId = #{courseDto.courseId} and teacherId = #{teacherId}
+    </update>
+
+    <delete id="deleteTeacherCourse">
+        delete from `teachercourse`
+        where
+        <if test="tcId != null and tcId != '' ">tcId = #{tcId}</if>
+        <if test="courseId != null and courseId != '' ">courseId = #{courseId}</if>
+    </delete>
+
+    <select id="selectAll" resultType="com.example.dto.CourseDto">
+        select c.*, tc.* from course c, teachercourse tc
+        where
+        c.courseId = tc.courseId and
+        #{teacherId} = tc.teacherId
+        <if test="courseId != null">
+            and #{courseId} = tc.courseId
+        </if>
+        <if test="startYear != null and endYear != null">
+            and tc.year between #{startYear} and #{endYear}
+        </if>
+        order by tc.courseId
+    </select>
+
+    <select id="selectCourse" resultType="com.example.entity.Course">
+        select * from course
+        <where>
+            <if test="courseId != null and courseId != '' ">courseId like concat('%', #{courseId}, '%')</if>
+            <if test="courseName != null and courseName != '' ">and courseName like concat('%', #{courseName}, '%')</if>
+        </where>
+        order by id
+    </select>
+
+    <insert id="insertInfo" useGeneratedKeys="true" keyProperty="id">
+        insert into `course` (courseId, courseName, creditHour, courseType)
+        values(#{courseId}, #{courseName}, 0, #{courseType})
+    </insert>
+
+    <update id="updateInfo">
+        update `course` set courseId = #{courseId}, courseName = #{courseName}, creditHour = #{creditHour}, courseType = #{courseType}
+        where id = #{id}
+    </update>
+
+
+</mapper>

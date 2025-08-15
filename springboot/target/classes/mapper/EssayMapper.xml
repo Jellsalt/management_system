@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.EssayMapper">
+
+    <insert id="insertEssay" useGeneratedKeys="true" keyProperty="teId">
+        insert into `essay` (essayId, essayName, essaySource, essayDate, essayType, essayLevel)
+        values(#{essayId}, #{essayName}, #{essaySource}, #{essayDate}, #{essayType}, #{essayLevel});
+    </insert>
+
+    <insert id="insertTeacherEssay">
+        insert into `teacheressay` (teacherId, essayId, `rank`, corresponding)
+        values(#{teacherId}, #{essayDto.essayId}, #{essayDto.rank}, #{essayDto.corresponding})
+    </insert>
+
+    <update id="updateEssay">
+        update `essay` set essayId = #{essayId}, essayName = #{essayName}, essaySource = #{essaySource}, essayDate = #{essayDate}, essayType = #{essayType}, essayLevel = #{essayLevel}
+        where essayId = #{essayId}
+    </update>
+
+    <update id="updateTeacherEssay">
+        update `teacheressay` set essayId = #{essayDto.essayId}, `rank` = #{essayDto.rank}, corresponding = #{essayDto.corresponding}
+        where teId = #{essayDto.teId}
+    </update>
+
+    <select id="selectAll" resultType="com.example.dto.EssayDto">
+        select e.*, te.*
+        from essay e, teacheressay te, teacherinfo t
+        where
+            e.essayId = te.essayId and
+            #{teacherId} = te.teacherId and
+            t.teacherId = te.teacherId
+        <if test="essayId != null">
+            and #{essayId} = e.essayId
+            and #{essayId} = te.essayId
+        </if>
+        <if test="startYear != null and endYear != null">
+            and e.essayDate BETWEEN #{startYear} AND #{endYear}
+        </if>
+        order by e.essayId
+    </select>
+
+    <select id="selectEssay" resultType="com.example.entity.Essay">
+        select * from essay
+        <where>
+            <if test="essayId != null and essayId != '' ">essayId like concat('%', #{essayId}, '%')</if>
+            <if test="essayName != null and essayName != '' ">and essayName like concat('%', #{essayName}, '%')</if>
+        </where>
+        order by id
+    </select>
+    
+    <insert id="insertInfo" useGeneratedKeys="true" keyProperty="id">
+        insert into `essay` (essayId, essayName, essaySource, essayDate, essayType, essayLevel)
+        values(#{essayId}, #{essayName}, #{essaySource}, #{essayDate}, #{essayType}, #{essayLevel});
+    </insert>
+
+    <update id="updateInfo">
+        update `essay` set essayId = #{essayId}, essayName = #{essayName}, essaySource = #{essaySource}, essayDate = #{essayDate}, essayType = #{essayType}, essayLevel = #{essayLevel}
+        where essayId = #{essayId}
+    </update>
+
+</mapper>

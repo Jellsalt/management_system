@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.ProjectMapper">
+
+    <insert id="insertProject" useGeneratedKeys="true" keyProperty="id">
+        insert into `project` (projectId, projectName, projectSource, projectType, cost, startDate, endDate)
+        values(#{projectId}, #{projectName}, #{projectSource}, #{projectType}, #{cost}, #{startDate}, #{endDate})
+    </insert>
+
+    <insert id="insertTeacherProject">
+        insert into `teacherproject` (teacherId, projectId, `rank`, subCost)
+        values(#{teacherId},  #{projectDto.projectId}, #{projectDto.rank}, #{projectDto.subCost})
+    </insert>
+
+    <update id="updateCost">
+        update `project` set cost = #{cost} where projectId = #{projectId}
+    </update>
+
+    <update id="updateProject">
+        update `project` set projectId = #{projectId}, projectName = #{projectName}, projectSource = #{projectSource}, projectType = #{projectType}, cost = #{cost}, startDate = #{startDate}, endDate = #{endDate}
+        where projectId = #{projectId}
+    </update>
+
+    <update id="updateTeacherProject">
+        update `teacherproject` set projectId = #{projectDto.projectId}, `rank` = #{projectDto.rank}, subCost = #{projectDto.subCost}
+        where projectId = #{projectDto.projectId} and teacherId = #{teacherId}
+    </update>
+
+    <select id="selectAll" resultType="com.example.dto.ProjectDto">
+        select e.*, te.*
+        from project e, teacherproject te, teacherinfo t
+        where
+            e.projectId = te.projectId and
+            #{teacherId} = te.teacherId and
+            t.teacherId = te.teacherId
+        <if test="projectId != null">
+            and #{projectId} = e.projectId
+            and #{projectId} = te.projectId
+        </if>
+        <if test="startYear != null and endYear != null">
+            and (e.startDate Between #{startYear} and #{endYear} or e.endDate Between #{startYear} and #{endYear})
+        </if>
+        order by e.projectId
+    </select>
+
+
+    <select id="selectProject" resultType="com.example.entity.Project">
+        select * from project
+        <where>
+            <if test="projectId != null and projectId != '' ">projectId like concat('%', #{projectId}, '%')</if>
+            <if test="projectName != null and projectName != '' ">projectName like concat('%', #{projectName}, '%')</if>
+        </where>
+        order by id
+    </select>
+
+    <select id="selectById" resultType="com.example.dto.ProjectDto">
+        select * from `teacherProject`
+        where projectId = #{projectId} <if test="teacherId != null and teacherId != ''"> and teacherId = #{teacherId}</if>
+    </select>
+
+    <insert id="insertInfo" useGeneratedKeys="true" keyProperty="id">
+        insert into `project` (projectId, projectName, projectSource, projectType, cost, startDate, endDate)
+        values(#{projectId}, #{projectName}, #{projectSource}, #{projectType}, 0, #{startDate}, #{endDate})
+    </insert>
+
+    <update id="updateInfo">
+        update `project` set projectId = #{projectId}, projectName = #{projectName}, projectSource = #{projectSource}, projectType = #{projectType}, cost = #{cost}, startDate = #{startDate}, endDate = #{endDate}
+        where projectId = #{projectId}
+    </update>
+
+
+</mapper>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.AdminMapper">
+
+    <select id="selectAll" resultType="com.example.entity.Admin">
+        select * from `admin`
+        <where>
+            <if test="username != null">username like concat('%', #{username}, '%')</if>
+        </where>
+        order by id desc
+    </select>
+
+    <select id="selectEssay" resultType="com.example.dto.EssayDto">
+        select e.*, te.*
+        from essay e, teacheressay te, teacherinfo t
+        where
+        e.essayId = te.essayId and
+        #{teacherId} = te.teacherId and
+        t.teacherId = te.teacherId
+        <if test="startYear != null and endYear != null">
+            and e.essayDate BETWEEN #{startYear} AND #{endYear}
+        </if>
+        order by e.essayId
+    </select>
+
+    <select id="selectProject" resultType="com.example.dto.ProjectDto">
+        select e.*, te.*
+        from project e, teacherproject te, teacherinfo t
+        where
+        e.projectId = te.projectId and
+        #{teacherId} = te.teacherId and
+        t.teacherId = te.teacherId
+        <if test="startYear != null and endYear != null">
+            and (e.startDate Between #{startYear} and #{endYear} or e.endDate Between #{startYear} and #{endYear})
+        </if>
+        order by e.projectId
+    </select>
+
+    <select id="selectCourse" resultType="com.example.dto.CourseDto">
+        select c.*, tc.* from course c, teachercourse tc
+        where
+        c.courseId = tc.courseId and
+        #{teacherId} = tc.teacherId
+        <if test="startYear != null and endYear != null">
+            and tc.year between #{startYear} and #{endYear}
+        </if>
+        order by tc.courseId
+    </select>
+
+    <insert id="insert">
+        insert into `admin` (username, password, name)
+        values(#{username}, #{password}, #{name})
+    </insert>
+
+    <insert id="insertUser">
+        insert into `teacherinfo` (username)
+        values(#{username})
+    </insert>
+
+    <update id="updateById">
+        update `admin` set username = #{username}, password = #{password}, name = #{name}
+        where id = #{id}
+    </update>
+
+</mapper>
