@@ -24,8 +24,18 @@
         values(#{username}, #{password}, #{name})
     </insert>
 
+    <insert id="insertTeacherInfo">
+        insert into `teacherinfo` (teacherId, teacherName, gender, jobTitle)
+        values(#{teacherId}, #{teacherName}, #{gender}, #{jobTitle})
+    </insert>
+
     <update id="updateById">
         update `teacher` set username = #{username}, password = #{password}, name = #{name}
+        where id = #{id}
+    </update>
+
+    <update id="updateTeacherInfo">
+        update `teacherinfo` set teacherId = #{teacherId}, teacherName = #{teacherName}, gender = #{gender}, jobTitle = #{jobTitle}
         where id = #{id}
     </update>
 

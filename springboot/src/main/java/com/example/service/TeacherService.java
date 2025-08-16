@@ -35,8 +35,25 @@ public class TeacherService {
         teacherMapper.insert(teacher);
     }
 
+    public void addTeacherInfo(TeacherInfo teacherInfo) {
+        // 先插入到teacher表
+        Teacher teacher = new Teacher();
+        teacher.setUsername(teacherInfo.getTeacherId());
+        teacher.setName(teacherInfo.getTeacherName());
+        teacher.setPassword("teacher");
+        teacher.setRole("teacher");
+        teacherMapper.insert(teacher);
+        
+        // 再插入到teacherinfo表
+        teacherMapper.insertTeacherInfo(teacherInfo);
+    }
+
     public void update(Teacher teacher) {
         teacherMapper.updateById(teacher);
+    }
+
+    public void updateTeacherInfo(TeacherInfo teacherInfo) {
+        teacherMapper.updateTeacherInfo(teacherInfo);
     }
 
     public void deleteById(Integer id) {

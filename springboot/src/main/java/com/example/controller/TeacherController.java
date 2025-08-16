@@ -18,14 +18,14 @@ public class TeacherController {
     TeacherService teacherService;
 
     @PostMapping("/add")
-    public Result add(@RequestBody Teacher teacher) {  // @RequestBody 接收前端传来的 json 参数
-        teacherService.add(teacher);
+    public Result add(@RequestBody TeacherInfo teacherInfo) {  // @RequestBody 接收前端传来的 json 参数
+        teacherService.addTeacherInfo(teacherInfo);
         return Result.success();
     }
 
     @PutMapping("/update")
-    public Result update(@RequestBody Teacher teacher) {  // @RequestBody 接收前端传来的 json 参数
-        teacherService.update(teacher);
+    public Result update(@RequestBody TeacherInfo teacherInfo) {  // @RequestBody 接收前端传来的 json 参数
+        teacherService.updateTeacherInfo(teacherInfo);
         return Result.success();
     }
 

@@ -14,10 +14,14 @@ public interface TeacherMapper {
 
     void insert(Teacher teacher);
 
+    void insertTeacherInfo(TeacherInfo teacherInfo);
+
     @Select("select * from `teacher` where username = #{username}")
     Teacher selectByUsername(String username);
 
     void updateById(Teacher teacher);
+
+    void updateTeacherInfo(TeacherInfo teacherInfo);
 
     @Delete("delete from `teacher` where id = #{id}")
     void deleteById(Integer id);
